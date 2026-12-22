@@ -46,14 +46,26 @@
   </div>
 
   <svg viewBox="0 0 720 420" aria-hidden="true">
-    <g class="old-system">
+    <g class="old-system" [class.is-empty]="isDone()">
       <g appBuilding class="building" [boxes]="base" [at]="oldSystem"></g>
     </g>
     <g appBuilding class="building" [boxes]="base" [at]="newSystem"></g>
     @for (module of modules(); track module.name) {
       <g class="part" [class.is-moved]="module.isMoved" [style.transform]="module.transform">
-        <g appBuilding class="building" [boxes]="cube"></g>
+        <g class="carried">
+          <g
+            class="receiver"
+            [attr.data-beat]="beat()"
+            [style.--delay]="$index * requestGap + 'ms'"
+          >
+            <g appBuilding class="building" [boxes]="cube"></g>
+          </g>
+        </g>
       </g>
+    }
+    <g appBuilding class="building door" [boxes]="doorBoxes" [at]="door"></g>
+    @for (request of requests(); track request.id) {
+      <g class="flight" [style]="flightStyle(request)"><circle class="request" r="9" /></g>
     }
   </svg>
 </section>

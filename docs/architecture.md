@@ -1,6 +1,6 @@
 # Cauce Payments: target architecture
 
-Status: designed, not built yet. Cauce is a fictional company and all its data is sample data.
+Status: target design. The [first version](https://github.com/JAFS2020/payments) solves the same problems without servers. Cauce is a fictional company and all its data is sample data.
 
 ## Goal
 

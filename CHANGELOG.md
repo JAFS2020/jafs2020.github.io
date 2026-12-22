@@ -1,0 +1,18 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com). Versions: [Semantic Versioning](https://semver.org).
+
+## 1.1.0 - 2026-12-22
+
+### Added
+
+- Requests fly through one door to the old or the new system, and moved parts land with weight.
+- Students jump into the servers that attend them.
+- User stories with proofs, user guide, design, test plan, threat model and runbook.
+- Link to Cauce Payments, the first full system.
+
+## 1.0.0 - 2026-12-22
+
+### Added
+
+- 3D payment platform, enrollment day and gradual modernization.

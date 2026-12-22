@@ -67,6 +67,21 @@ test('starts servers for a crowd and stops them when it leaves', async ({ page }
   await expect(servers).toHaveText('0', { timeout: 20_000 });
 });
 
+test('throws requests and students only when motion is welcome', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.system-migration').scrollIntoViewIfNeeded();
+  await expect(page.locator('.system-migration .flight')).toHaveCount(6);
+  await page.locator('.system-enrollment').scrollIntoViewIfNeeded();
+  await expect(page.locator('.system-enrollment .flight').first()).toBeAttached();
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.system-enrollment .flight').first()).toHaveCSS('opacity', '0');
+  await expect(page.locator('.system-enrollment .flight').first()).toHaveCSS(
+    'animation-name',
+    'none',
+  );
+});
+
 test('moves an old system one part at a time', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Move one part' }).click();

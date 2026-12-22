@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, untracked } from '@angular/core';
 import {
   MAX_ARRIVALS,
   MAX_WORKERS,
@@ -10,11 +10,15 @@ import {
 import { Building } from '../scene/building';
 import { Box, project } from '../scene/isometric';
 import { everyVisibleTick } from './every-visible-tick';
+import { Flight, flightStyle } from './flight-path';
 
 const TICK_MS = 600;
 const FIRST_ARRIVALS = 8;
 const MAX_VISIBLE_STUDENTS = 48;
 const COLUMNS = 4;
+
+const TOWER_TOP = 90;
+const RUNNER_GAP_MS = 14;
 
 const PAD: readonly Box[] = [{ along: 25, across: 25, height: 6 }];
 const TOWER: readonly Box[] = [
@@ -57,8 +61,28 @@ export class EnrollmentDemo {
     STUDENTS.slice(0, this.day().waiting + this.day().arrivals),
   );
 
+  protected readonly flightStyle = flightStyle;
+  private readonly tick = signal(0);
+  /** The same movement under two names, so each arrival starts it again. */
+  protected readonly beat = computed(() => (this.tick() === 0 ? null : this.tick() % 2));
+  /** The front of the queue jumps into the servers that are running. */
+  protected readonly runners = computed((): readonly Flight[] => {
+    const tick = this.tick();
+    const { workers, arrivals, waiting } = untracked(this.day);
+    if (tick === 0 || arrivals + waiting === 0) return [];
+    return SLOTS.filter(({ index }) => index < workers).map(({ index, x, y }) => ({
+      id: `${tick}-${index}`,
+      from: STUDENTS[index % COLUMNS] ?? { x, y },
+      to: { x, y: y - TOWER_TOP },
+      delay: index * RUNNER_GAP_MS,
+    }));
+  });
+
   constructor() {
-    everyVisibleTick(TICK_MS, () => this.day.update(serve));
+    everyVisibleTick(TICK_MS, () => {
+      this.day.update(serve);
+      this.tick.update((tick) => tick + 1);
+    });
   }
 
   protected changeArrivals(event: Event): void {

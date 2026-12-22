@@ -39,18 +39,30 @@
     @for (slot of slots; track slot.index) {
       <g [attr.transform]="'translate(' + slot.x + ' ' + slot.y + ')'">
         <g appBuilding class="building pad" [boxes]="pad"></g>
-        <g
-          appBuilding
-          class="building tower"
-          [class.is-running]="slot.index < day().workers"
-          [boxes]="tower"
-        ></g>
+        <g class="receiver" [attr.data-beat]="slot.index < runners().length ? beat() : null">
+          <g
+            appBuilding
+            class="building tower"
+            [class.is-running]="slot.index < day().workers"
+            [boxes]="tower"
+          ></g>
+        </g>
       </g>
     }
     @for (student of students(); track $index) {
       <g class="student" [attr.transform]="'translate(' + student.x + ' ' + student.y + ')'">
-        <path d="M-6 0v-13a6 6 0 0 1 12 0v13a6 3 0 0 1 -12 0z" />
-        <circle cy="-24" r="6" />
+        <g class="arriving">
+          <path d="M-6 0v-13a6 6 0 0 1 12 0v13a6 3 0 0 1 -12 0z" />
+          <circle cy="-24" r="6" />
+        </g>
+      </g>
+    }
+    @for (runner of runners(); track runner.id) {
+      <g class="flight student" [style]="flightStyle(runner)">
+        <g class="thrown">
+          <path d="M-6 0v-13a6 6 0 0 1 12 0v13a6 3 0 0 1 -12 0z" />
+          <circle cy="-24" r="6" />
+        </g>
       </g>
     }
   </svg>

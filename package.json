@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "e2e": "playwright test",
-    "verify": "npm run format:check && npm run lint && npm test && npm run build && npm run e2e",
+    "verify": "npm run format:check && npm run check:docs && npm run lint && npm test && npm run build && npm run e2e",
+    "check:docs": "node scripts/check-docs.mjs",
     "generate": "node scripts/generate-code-tour.mjs"
   },
   "private": true,

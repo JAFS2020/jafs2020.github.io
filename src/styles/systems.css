@@ -166,6 +166,133 @@
   stroke-width: 2.5;
 }
 
+/*
+ * Movement without a frame loop. Each flight lasts less than a tick, and the
+ * ticks stop when the drawing is off screen.
+ */
+.flight {
+  opacity: 0;
+  animation: fly 0.46s linear var(--delay) both;
+}
+
+.flight > * {
+  animation: throw 0.46s var(--delay) both;
+}
+
+@keyframes fly {
+  0% {
+    opacity: 1;
+    transform: translate(var(--x0), var(--y0));
+  }
+
+  99% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x1), var(--y1));
+  }
+}
+
+/* Slows down on the way up and speeds up on the way down, like gravity. */
+@keyframes throw {
+  0% {
+    animation-timing-function: ease-out;
+  }
+
+  50% {
+    transform: translateY(-74px);
+    animation-timing-function: ease-in;
+  }
+}
+
+.receiver[data-beat='0'] {
+  animation: receive-even 0.26s ease-out calc(var(--delay, 0ms) + 0.44s);
+}
+
+.receiver[data-beat='1'] {
+  animation: receive-odd 0.26s ease-out calc(var(--delay, 0ms) + 0.44s);
+}
+
+@keyframes receive-even {
+  35% {
+    transform: scale(1.04, 0.9);
+  }
+}
+
+@keyframes receive-odd {
+  35% {
+    transform: scale(1.04, 0.9);
+  }
+}
+
+.arriving {
+  animation: arrive 0.3s ease-out;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+}
+
+.request {
+  fill: var(--signal);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.carried {
+  animation: carry-back 0.7s both;
+}
+
+.is-moved .carried {
+  animation: carry-there 0.7s both;
+}
+
+@keyframes carry-there {
+  0% {
+    animation-timing-function: ease-out;
+  }
+
+  45% {
+    transform: translateY(-96px) rotate(5deg);
+    animation-timing-function: ease-in;
+  }
+
+  80% {
+    transform: scale(1.08, 0.86);
+  }
+}
+
+@keyframes carry-back {
+  0% {
+    animation-timing-function: ease-out;
+  }
+
+  45% {
+    transform: translateY(-96px) rotate(-5deg);
+    animation-timing-function: ease-in;
+  }
+
+  80% {
+    transform: scale(1.08, 0.86);
+  }
+}
+
+.old-system {
+  transition:
+    transform 0.6s ease-in 0.7s,
+    opacity 0.6s 0.7s;
+}
+
+.old-system.is-empty {
+  transform: translateY(46px);
+  opacity: 0.25;
+}
+
 .part {
   transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1);
 }
@@ -283,4 +410,10 @@
     order: -1;
     max-width: 560px;
   }
+}
+
+.live-system {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 700;
 }

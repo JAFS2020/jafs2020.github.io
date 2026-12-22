@@ -56,6 +56,4 @@ GitHub Pages uses **GitHub Actions** as its source. Each push to `main` is check
 
 ## Documentation
 
-- [Architecture of Cauce Payments](docs/architecture.md)
-- [Decision records](docs/adr)
-- [Security](SECURITY.md)
+User stories with their proofs, design, test plan, threat model and runbook: [start here](docs/README.md).
