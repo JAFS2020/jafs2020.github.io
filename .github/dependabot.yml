@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      angular:
+        patterns: ['@angular/*', 'angular-eslint', 'typescript']
+      tooling:
+        dependency-type: development
+        exclude-patterns: ['@angular/*', 'angular-eslint', 'typescript']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

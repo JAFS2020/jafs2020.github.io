@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light;
+  --signal: #ffd02e;
+  --ink: #161616;
+  --paper: #fff;
+  --tint: #f1f0ec;
+  --muted: #55534d;
+  --blue: #1b3fc4;
+  --red: #b5121b;
+  --blue-side: #2a52e0;
+  --blue-shade: #142f96;
+  --gutter: clamp(18px, 4vw, 56px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.55 'Archivo Variable',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-stretch: 118%;
+  font-weight: 780;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.6vw, 4.6rem);
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 720;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}

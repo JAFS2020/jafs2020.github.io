@@ -1,0 +1,81 @@
+<!-- Translators detach text nodes: values that change are excluded, and labels that change are whole elements. -->
+<!-- The click is a shortcut for pointers. The same actions are buttons in the last chapter. -->
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<div class="story" [class.is-over]="isOverService()" (click)="meetAtPointer($event)">
+  <div class="story-stage">
+    <canvas #canvas aria-hidden="true" [class.is-ready]="isReady()"></canvas>
+    <div class="labels" [class.is-active]="chapter() === 3">
+      @for (service of services; track service.id) {
+        <button
+          #label
+          type="button"
+          [attr.aria-pressed]="store.met() === service.id"
+          (click)="meet(service.id)"
+        >
+          <strong>{{ service.name }}</strong>
+          <span translate="no">{{ service.technology }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="chapters">
+    <section class="chapter chapter-open">
+      <h1>
+        <span class="wordmark" translate="no">{{ profile.name }}</span>
+        <span class="role">{{ profile.role }}</span>
+      </h1>
+      <p class="motto">{{ profile.motto }}</p>
+      <p class="hint">Scroll</p>
+    </section>
+
+    <section class="chapter">
+      <h2>The ledger takes a nap.</h2>
+    </section>
+
+    <section class="chapter">
+      <h2>Nobody panics. Payments wait in line.</h2>
+      <p class="tally">
+        <span
+          ><b translate="no" data-testid="waiting">{{ store.summary().waiting }}</b> waiting</span
+        >
+        <span
+          ><b translate="no" data-testid="lost">{{ store.summary().lost }}</b> lost</span
+        >
+      </p>
+    </section>
+
+    <section class="chapter chapter-play">
+      <h2>Meet the team.</h2>
+      <div class="story-panel">
+        <div class="status" aria-live="polite">
+          @for (service of speaking(); track service.id) {
+            <p>{{ service.says }}</p>
+          } @empty {
+            <p>Tap a building. It will introduce itself.</p>
+          }
+        </div>
+        <div class="actions">
+          <button type="button" (click)="store.payTwice()">Try to pay twice</button>
+          <button type="button" (click)="store.togglePlaying()">
+            @if (store.playing()) {
+              <span>Pause</span>
+            } @else {
+              <span>Play</span>
+            }
+          </button>
+        </div>
+        <p class="counts">
+          <span
+            ><b translate="no" data-testid="settled">{{ store.summary().settled }}</b> paid</span
+          >
+          <span
+            ><b translate="no" data-testid="blocked">{{ store.duplicatesBlocked() }}</b> double
+            charges blocked</span
+          >
+        </p>
+        <p class="note">A simulation with sample data. It sends and stores nothing.</p>
+      </div>
+    </section>
+  </div>
+</div>

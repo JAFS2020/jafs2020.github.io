@@ -1,0 +1,39 @@
+<header class="top" [class.is-floating]="is3d()">
+  <nav aria-label="Main">
+    <a href="#systems">Systems</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#code">Code</a>
+    <a href="#contact" class="nav-contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  @if (is3d()) {
+    <app-story (failed)="is3d.set(false)" />
+  } @else {
+    <app-scene />
+  }
+  <div id="systems">
+    <app-enrollment-demo />
+    <app-migration-demo />
+  </div>
+  <app-blueprints />
+  <app-experience />
+  <app-skills />
+  <app-code-tour />
+</main>
+
+<footer id="contact" class="band contact">
+  <h2>Let’s build something that lasts.</h2>
+  <p>
+    <a class="email" [href]="'mailto:' + profile.email" translate="no">{{ profile.email }}</a>
+  </p>
+  <p class="contact-row">
+    <a [href]="profile.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    @if (profile.githubUser; as user) {
+      <a [href]="'https://github.com/' + user" target="_blank" rel="noopener noreferrer">GitHub</a>
+    }
+    <span>{{ profile.location }}</span>
+  </p>
+</footer>

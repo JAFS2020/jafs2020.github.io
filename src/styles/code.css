@@ -1,0 +1,100 @@
+.code {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.code :focus-visible {
+  outline-color: var(--signal);
+}
+
+.code-layout {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 32px 56px;
+  margin-top: 44px;
+}
+
+.code-list {
+  display: grid;
+  align-content: start;
+}
+
+.code-list button {
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid #55534d;
+  background: none;
+  color: #d8d6cf;
+  font: inherit;
+  font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+  font-weight: 620;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.code-list button:hover {
+  color: var(--paper);
+}
+
+.code-list button[aria-pressed='true'] {
+  color: var(--signal);
+}
+
+.code figure {
+  margin: 0;
+}
+
+.code figcaption {
+  overflow-wrap: anywhere;
+  color: #d8d6cf;
+  font-size: 0.9375rem;
+}
+
+.code pre {
+  height: 470px;
+  margin: 12px 0 0;
+  padding: 20px;
+  overflow: auto;
+  background: #000;
+  font:
+    0.875rem/1.65 ui-monospace,
+    'Cascadia Code',
+    Consolas,
+    Menlo,
+    monospace;
+  tab-size: 2;
+}
+
+.code .line {
+  display: block;
+  min-height: 1.65em;
+}
+
+.token-keyword {
+  color: #8fb0ff;
+}
+
+.token-text {
+  color: var(--signal);
+}
+
+.token-number {
+  color: #ff9d94;
+}
+
+.token-comment {
+  color: #a3a098;
+}
+
+@media (max-width: 900px) {
+  .code-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .code pre {
+    height: 380px;
+  }
+}

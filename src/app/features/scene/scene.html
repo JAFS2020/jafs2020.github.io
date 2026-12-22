@@ -1,0 +1,90 @@
+<!-- Translators detach text nodes: values that change are excluded, and labels that change are whole elements. -->
+<div class="scene">
+  <div class="pitch">
+    <h1 translate="no">{{ profile.name }}</h1>
+    <p>
+      <strong>{{ profile.role }}</strong><br />{{ profile.motto }}
+    </p>
+  </div>
+
+  <div class="stage" [style.aspect-ratio]="layout().width + ' / ' + layout().height">
+    <svg [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height" aria-hidden="true">
+      @for (road of roads(); track $index) {
+        <line
+          class="road"
+          [attr.x1]="road.from.x"
+          [attr.y1]="road.from.y"
+          [attr.x2]="road.to.x"
+          [attr.y2]="road.to.y"
+        />
+      }
+      @for (building of buildings(); track building.id) {
+        <g [attr.transform]="building.transform">
+          <g appBuilding class="building" [boxes]="building.boxes"></g>
+        </g>
+      }
+      @for (coin of coins(); track coin.id) {
+        <g class="coin" [style.transform]="'translate(' + coin.x + 'px,' + coin.y + 'px)'">
+          <g [attr.transform]="'scale(' + layout().scale + ')'">
+            <g [class]="'jump-' + coin.jump" [class.is-repeat]="coin.repeated">
+              <path class="coin-edge" d="M-17 0v8a17 8.5 0 0 0 34 0v-8z" />
+              <ellipse class="coin-face" rx="17" ry="8.5" />
+              <ellipse class="coin-mark" rx="9" ry="4.2" />
+            </g>
+          </g>
+        </g>
+      }
+    </svg>
+
+    @for (service of labels(); track service.id) {
+      <button
+        type="button"
+        class="service"
+        [attr.aria-pressed]="store.met() === service.id"
+        [style.left.%]="service.left"
+        [style.top.%]="service.top"
+        (click)="meet(service.id)"
+      >
+        <strong>{{ service.name }}</strong>
+        <span translate="no">{{ service.technology }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="panel">
+    <p class="score">
+      <b translate="no" data-testid="lost">{{ store.summary().lost }}</b>
+      <span>payments lost</span>
+    </p>
+    <div class="status" aria-live="polite">
+      @for (service of speaking(); track service.id) {
+        <p>{{ service.says }}</p>
+      } @empty {
+        <p>Tap a building. It will introduce itself.</p>
+      }
+    </div>
+    <div class="actions">
+      <button type="button" (click)="store.payTwice()">Try to pay twice</button>
+      <button type="button" (click)="store.togglePlaying()">
+        @if (store.playing()) {
+          <span>Pause</span>
+        } @else {
+          <span>Play</span>
+        }
+      </button>
+    </div>
+    <p class="counts">
+      <span
+        ><b translate="no" data-testid="settled">{{ store.summary().settled }}</b> paid</span
+      >
+      <span
+        ><b translate="no" data-testid="waiting">{{ store.summary().waiting }}</b> waiting</span
+      >
+      <span
+        ><b translate="no" data-testid="blocked">{{ store.duplicatesBlocked() }}</b> double charges
+        blocked</span
+      >
+    </p>
+    <p class="note">A simulation with sample data. It sends and stores nothing.</p>
+  </div>
+</div>

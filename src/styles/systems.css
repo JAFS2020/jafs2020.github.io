@@ -1,0 +1,286 @@
+.system {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px 48px;
+  align-items: center;
+  min-height: min(100vh, 860px);
+  padding: 72px max(var(--gutter), calc((100% - 1240px) / 2));
+}
+
+.system h2 {
+  font-size: clamp(2.3rem, 5.2vw, 4.8rem);
+  font-stretch: 122%;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.system svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.system-enrollment {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.system-enrollment :focus-visible {
+  outline-color: var(--signal);
+}
+
+.system-migration {
+  background: #ffb8ae;
+}
+
+.system-status {
+  min-height: 2.9em;
+  max-width: 34ch;
+  margin-top: 22px;
+  font-size: 1.25rem;
+  font-weight: 580;
+  line-height: 1.4;
+}
+
+.system-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  margin-top: 26px;
+}
+
+.system-numbers div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.system-numbers dd {
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  font-stretch: 122%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.system label {
+  display: block;
+  margin-top: 34px;
+  font-weight: 650;
+}
+
+.system input[type='range'] {
+  width: 100%;
+  max-width: 420px;
+  height: 48px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+}
+
+.system input[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  background: var(--paper);
+}
+
+.system input[type='range']::-moz-range-track {
+  height: 8px;
+  background: var(--paper);
+}
+
+.system input[type='range']::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  margin-top: -18px;
+  appearance: none;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.system input[type='range']::-moz-range-thumb {
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.system-button {
+  min-height: 48px;
+  margin-top: 22px;
+  padding: 0 18px;
+  border: 2px solid var(--paper);
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.system .actions {
+  margin-top: 34px;
+}
+
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tower {
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.15s;
+}
+
+.tower.is-running {
+  transform: none;
+  opacity: 1;
+}
+
+.tower .face-left {
+  fill: var(--signal);
+}
+
+.tower .face-right {
+  fill: #c98a00;
+}
+
+.pad .face-top {
+  fill: #3d62ea;
+}
+
+.pad .face-left,
+.pad .face-right {
+  fill: var(--blue-shade);
+}
+
+.student path,
+.student circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.part {
+  transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.part .building polygon {
+  transition: fill 0.8s;
+}
+
+.part .face-left,
+.old-system .face-left {
+  fill: #8f8b84;
+}
+
+.part .face-right,
+.old-system .face-right {
+  fill: #5f5c56;
+}
+
+.part .face-top,
+.old-system .face-top {
+  fill: #c9c5bd;
+}
+
+.part.is-moved .face-top {
+  fill: var(--paper);
+}
+
+.part.is-moved .face-left {
+  fill: var(--blue-side);
+}
+
+.part.is-moved .face-right {
+  fill: var(--blue-shade);
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.parts button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #5f5c56;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parts button[aria-pressed='true'] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.band.blueprints {
+  padding-bottom: 0;
+}
+
+.blueprints > p {
+  margin-top: 14px;
+}
+
+.blueprint-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 40px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.blueprint-row details {
+  border-top: 6px solid var(--ink);
+}
+
+.blueprint-row summary {
+  width: 100%;
+  padding-block: 16px;
+  font-size: 1.5rem;
+  font-weight: 720;
+  text-decoration: none;
+}
+
+.blueprint-row details > p {
+  font-weight: 620;
+}
+
+.blueprint-row dl {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+
+.blueprint-row dt {
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .system,
+  .blueprint-row {
+    grid-template-columns: 1fr;
+  }
+
+  .system {
+    min-height: 0;
+    padding-block: 44px 60px;
+  }
+
+  /* The picture stays next to its controls. */
+  .system svg {
+    order: -1;
+    max-width: 560px;
+  }
+}

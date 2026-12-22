@@ -1,0 +1,57 @@
+<section class="system system-enrollment" aria-labelledby="enrollment-title">
+  <div class="system-text">
+    <h2 id="enrollment-title">Ready for the busiest day.</h2>
+    <label for="arrivals">Send more students</label>
+    <input
+      id="arrivals"
+      type="range"
+      min="0"
+      step="1"
+      [max]="maxArrivals"
+      [value]="day().arrivals"
+      (input)="changeArrivals($event)"
+    />
+    <p class="system-status">
+      @if (day().workers === 0 && day().arrivals === 0) {
+        <span>Nobody here, so nothing is running and nothing is paid for.</span>
+      } @else if (day().onWaitingList > 0) {
+        <span>The course is full. No seat was given twice.</span>
+      } @else {
+        <span>Servers appear with the crowd and leave with it.</span>
+      }
+    </p>
+    <dl class="system-numbers">
+      <div>
+        <dt>servers</dt>
+        <dd translate="no" data-testid="workers">{{ day().workers }}</dd>
+      </div>
+      <div>
+        <dt>seats taken of {{ seats }}</dt>
+        <dd translate="no">{{ day().enrolled }}</dd>
+      </div>
+    </dl>
+    @if (day().onWaitingList > 0) {
+      <button type="button" class="system-button" (click)="restart()">Open a new course</button>
+    }
+  </div>
+
+  <svg viewBox="50 -45 640 410" aria-hidden="true">
+    @for (slot of slots; track slot.index) {
+      <g [attr.transform]="'translate(' + slot.x + ' ' + slot.y + ')'">
+        <g appBuilding class="building pad" [boxes]="pad"></g>
+        <g
+          appBuilding
+          class="building tower"
+          [class.is-running]="slot.index < day().workers"
+          [boxes]="tower"
+        ></g>
+      </g>
+    }
+    @for (student of students(); track $index) {
+      <g class="student" [attr.transform]="'translate(' + student.x + ' ' + student.y + ')'">
+        <path d="M-6 0v-13a6 6 0 0 1 12 0v13a6 3 0 0 1 -12 0z" />
+        <circle cy="-24" r="6" />
+      </g>
+    }
+  </svg>
+</section>

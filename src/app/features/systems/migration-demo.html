@@ -1,0 +1,59 @@
+<section class="system system-migration" aria-labelledby="migration-title">
+  <div class="system-text">
+    <h2 id="migration-title">Old system out. Nobody notices.</h2>
+    <div class="actions">
+      <button type="button" class="primary" [disabled]="isDone()" (click)="next()">
+        Move one part
+      </button>
+      <button type="button" [disabled]="step() === 'start'" (click)="undo()">Undo</button>
+    </div>
+    <p class="system-status">
+      @switch (step()) {
+        @case ('start') {
+          <span>One old block does everything. Start small.</span>
+        }
+        @case ('middle') {
+          <span>Both systems work together. Any step can go back.</span>
+        }
+        @default {
+          <span>Done. The old system can be switched off.</span>
+        }
+      }
+    </p>
+    <dl class="system-numbers">
+      <div>
+        <dt>parts moved of {{ total }}</dt>
+        <dd translate="no" data-testid="moved">{{ migration().moved.length }}</dd>
+      </div>
+      <div>
+        <dt>requests answered</dt>
+        <dd translate="no">{{ answered() }}</dd>
+      </div>
+      <div>
+        <dt>minutes offline</dt>
+        <dd translate="no">0</dd>
+      </div>
+    </dl>
+    <ul class="parts" aria-label="Move a specific part">
+      @for (module of modules(); track module.name) {
+        <li>
+          <button type="button" [attr.aria-pressed]="module.isMoved" (click)="toggle(module.name)">
+            {{ module.name }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <svg viewBox="0 0 720 420" aria-hidden="true">
+    <g class="old-system">
+      <g appBuilding class="building" [boxes]="base" [at]="oldSystem"></g>
+    </g>
+    <g appBuilding class="building" [boxes]="base" [at]="newSystem"></g>
+    @for (module of modules(); track module.name) {
+      <g class="part" [class.is-moved]="module.isMoved" [style.transform]="module.transform">
+        <g appBuilding class="building" [boxes]="cube"></g>
+      </g>
+    }
+  </svg>
+</section>
