@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions: [Semantic Versioning](https://semver.org).
 
+## 1.2.0 - 2026-12-22
+
+### Added
+
+- The payment console is the first thing to try.
+- How AI is used, with three real mistakes and how they were caught.
+
 ## 1.1.0 - 2026-12-22
 
 ### Added

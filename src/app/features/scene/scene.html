@@ -5,6 +5,9 @@
     <p>
       <strong>{{ profile.role }}</strong><br />{{ profile.motto }}
     </p>
+    <p class="flagship">
+      <a [href]="profile.flagship.url">{{ profile.flagship.label }}</a>
+    </p>
   </div>
 
   <div class="stage" [style.aspect-ratio]="layout().width + ' / ' + layout().height">

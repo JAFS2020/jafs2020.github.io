@@ -26,6 +26,9 @@
         <span class="role">{{ profile.role }}</span>
       </h1>
       <p class="motto">{{ profile.motto }}</p>
+      <p class="flagship">
+        <a [href]="profile.flagship.url">{{ profile.flagship.label }}</a>
+      </p>
       <p class="hint">Scroll</p>
     </section>
 

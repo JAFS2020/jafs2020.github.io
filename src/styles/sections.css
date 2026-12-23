@@ -92,6 +92,79 @@
   line-height: 1.25;
 }
 
+/* First thing to try. It stays in front of the buildings. */
+.flagship {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin-top: 22px;
+}
+
+.flagship a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.1875rem;
+  font-weight: 680;
+  text-decoration: none;
+  pointer-events: auto;
+  box-shadow: 0 6px 0 var(--blue);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.flagship a:hover {
+  background: var(--blue-shade);
+}
+
+.flagship a:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--blue);
+}
+
+.ai-work > p {
+  max-width: 58ch;
+  margin-top: 16px;
+  font-size: 1.1875rem;
+}
+
+.ai-work h3 {
+  margin-top: 48px;
+  font-size: 1.5rem;
+}
+
+.ai-work ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 32px;
+  margin-top: 24px;
+}
+
+.ai-work li {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding-top: 14px;
+  border-top: 6px solid var(--red);
+}
+
+.ai-work li > * {
+  margin: 0;
+}
+
+.ai-work h4 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.ai-now {
+  font-weight: 650;
+}
+
 .contact {
   background: var(--signal);
 }
@@ -126,6 +199,13 @@
 
   .jobs {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ai-work ul {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 

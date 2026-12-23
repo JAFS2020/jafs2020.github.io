@@ -9,4 +9,8 @@ export const PROFILE: Profile = {
   linkedInUrl: 'https://www.linkedin.com/in/jose-f-425751165',
   githubUser: 'JAFS2020',
   repository: 'jafs2020.github.io',
+  flagship: {
+    label: 'Try my offline cash register',
+    url: 'https://jafs2020.github.io/payments/',
+  },
 };

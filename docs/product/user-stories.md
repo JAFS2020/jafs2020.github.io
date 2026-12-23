@@ -44,7 +44,19 @@ As a recruiter, I want to choose a technology and see the experience behind it.
 
 - Proof: `shows where a skill was used`
 
-## 7. Use it my way
+## 7. Try a real system at once
+
+As a recruiter, I want to open something that works from the first screen.
+
+- Proof: `offers the payment console first, in both versions`
+
+## 8. Know how AI is used
+
+As a technical interviewer, I want to see who decides, the person or the AI.
+
+- Proof: `shows how mistakes of the AI are caught`
+
+## 9. Use it my way
 
 As a visitor, I want it to work on my phone, with less movement and in my language.
 

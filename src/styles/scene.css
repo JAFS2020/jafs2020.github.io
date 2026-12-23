@@ -308,12 +308,12 @@ app-scene {
 
 @media (max-width: 480px) {
   .top nav {
-    column-gap: 12px;
-    font-size: 0.875rem;
+    column-gap: 9px;
+    font-size: 0.8125rem;
   }
 
   .top .nav-contact {
-    padding-inline: 12px;
+    padding-inline: 9px;
   }
 
   .panel {

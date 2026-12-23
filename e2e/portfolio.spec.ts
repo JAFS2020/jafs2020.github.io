@@ -47,6 +47,28 @@ test('tells the story while scrolling, then lets the visitor play', async ({ pag
   await expect(page.getByTestId('lost')).toHaveText('0');
 });
 
+test('offers the payment console first, in both versions', async ({ page }) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/');
+    const link = page.getByRole('link', { name: 'Try my offline cash register' });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    // The menu stays in one line, so it does not cover the name.
+    const menu = await page.getByRole('navigation', { name: 'Main' }).boundingBox();
+    expect(menu?.height).toBeLessThan(60);
+    await expect(link).toHaveAttribute('href', 'https://jafs2020.github.io/payments/');
+    // Checks that nothing covers it.
+    await link.click({ trial: true });
+  }
+});
+
+test('shows how mistakes of the AI are caught', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#ai');
+  await expect(section.getByRole('listitem')).toHaveCount(3);
+  await expect(section).toContainText('Real physics');
+});
+
 test('has no detectable accessibility problems in the 3D version', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('canvas.is-ready')).toBeVisible({ timeout: 20_000 });
