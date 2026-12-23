@@ -21,12 +21,12 @@
   overflow: visible;
 }
 
-.system-enrollment {
+.system-exam {
   background: var(--blue);
   color: var(--paper);
 }
 
-.system-enrollment :focus-visible {
+.system-exam :focus-visible {
   outline-color: var(--signal);
 }
 
@@ -110,7 +110,6 @@
 
 .system-button {
   min-height: 48px;
-  margin-top: 22px;
   padding: 0 18px;
   border: 2px solid var(--paper);
   background: none;
@@ -118,6 +117,29 @@
   font: inherit;
   font-weight: 650;
   cursor: pointer;
+}
+
+.system-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.real-system {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 4px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.real-system:hover {
+  text-decoration: underline;
 }
 
 .system .actions {
@@ -375,9 +397,7 @@
 .blueprint-row summary {
   width: 100%;
   padding-block: 16px;
-  font-size: 1.5rem;
-  font-weight: 720;
-  text-decoration: none;
+  font-weight: 650;
 }
 
 .blueprint-row details > p {
@@ -388,6 +408,26 @@
   display: grid;
   gap: 12px;
   margin: 16px 0 28px;
+}
+
+.blueprint-row > article {
+  padding-top: 18px;
+  border-top: 6px solid var(--ink);
+}
+
+.blueprint-row h3 {
+  font-size: 1.7rem;
+  font-weight: 760;
+}
+
+.blueprint-row .moment {
+  min-height: 3em;
+  margin-block: 6px 18px;
+}
+
+.blueprint-row article details {
+  margin-top: 14px;
+  border: 0;
 }
 
 .blueprint-row dt {
@@ -410,10 +450,4 @@
     order: -1;
     max-width: 560px;
   }
-}
-
-.live-system {
-  display: inline-block;
-  margin-top: 12px;
-  font-weight: 700;
 }

@@ -1,6 +1,6 @@
-<section class="system system-enrollment" aria-labelledby="enrollment-title">
+<section class="system system-exam" aria-labelledby="exam-title">
   <div class="system-text">
-    <h2 id="enrollment-title">Ready for the busiest day.</h2>
+    <h2 id="exam-title">Exam&nbsp;day. 600&nbsp;students at&nbsp;once.</h2>
     <label for="arrivals">Send more students</label>
     <input
       id="arrivals"
@@ -12,10 +12,10 @@
       (input)="changeArrivals($event)"
     />
     <p class="system-status">
-      @if (day().workers === 0 && day().arrivals === 0) {
+      @if (isOver()) {
+        <span>Everyone handed in. Nobody lost an answer.</span>
+      } @else if (day().workers === 0 && day().arrivals === 0) {
         <span>Nobody here, so nothing is running and nothing is paid for.</span>
-      } @else if (day().onWaitingList > 0) {
-        <span>The course is full. No seat was given twice.</span>
       } @else {
         <span>Servers appear with the crowd and leave with it.</span>
       }
@@ -26,13 +26,16 @@
         <dd translate="no" data-testid="workers">{{ day().workers }}</dd>
       </div>
       <div>
-        <dt>seats taken of {{ seats }}</dt>
-        <dd translate="no">{{ day().enrolled }}</dd>
+        <dt>exams in, of {{ school }}</dt>
+        <dd translate="no">{{ day().handedIn }}</dd>
       </div>
     </dl>
-    @if (day().onWaitingList > 0) {
-      <button type="button" class="system-button" (click)="restart()">Open a new course</button>
-    }
+    <div class="system-actions">
+      <a class="real-system" [href]="url">Open the real one</a>
+      @if (isOver()) {
+        <button type="button" class="system-button" (click)="restart()">Ring the bell again</button>
+      }
+    </div>
   </div>
 
   <svg viewBox="50 -45 640 410" aria-hidden="true">

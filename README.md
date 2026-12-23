@@ -2,7 +2,7 @@
 
 **Live site:** https://jafs2020.github.io
 
-An interactive portfolio for a .NET and full stack developer. Visitors meet a small 3D payment platform that stays calm when one part sleeps, fill an enrollment day with students and replace an old system piece by piece. Each demo runs on a small, tested model.
+An interactive portfolio for a .NET and full stack developer. Visitors meet a small 3D payment platform that stays calm when one part sleeps, send a whole school to an exam and replace an old system piece by piece. Each demo runs on a small, tested model and opens its real system: [Payments](https://github.com/JAFS2020/payments), [Exams with AI](https://github.com/JAFS2020/exams) and [Modernization](https://github.com/JAFS2020/modernization).
 
 The site is static. It has no server, database, login, cookies or third-party scripts.
 
@@ -18,18 +18,18 @@ npm run verify   # format, lint, unit tests, build and browser tests
 
 ## Structure
 
-| Folder             | Responsibility                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| `src/app/domain`   | Payments, enrollment and migration rules in plain TypeScript. It cannot import Angular or Three.js |
-| `src/app/content`  | Everything the page says: profile, skills, projects, experience                                    |
-| `src/app/features` | The 3D story, its flat fallback, the systems and the page sections                                 |
-| `src/styles`       | Global styles, which allow a content policy without inline code                                    |
-| `docs`             | Architecture and decision records                                                                  |
+| Folder             | Responsibility                                                                               |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `src/app/domain`   | Payments, exam and migration rules in plain TypeScript. It cannot import Angular or Three.js |
+| `src/app/content`  | Everything the page says: profile, skills, projects, experience                              |
+| `src/app/features` | The 3D story, its flat fallback, the systems and the page sections                           |
+| `src/styles`       | Global styles, which allow a content policy without inline code                              |
+| `docs`             | Architecture and decision records                                                            |
 
 ## Update the content
 
 - **New skill:** add one line to `src/app/content/skills.ts`.
-- **New design note:** edit `src/app/content/blueprints.ts`.
+- **New system:** edit `src/app/content/blueprints.ts`.
 - **Code shown on the page:** choose real excerpts in `scripts/generate-code-tour.mjs`. The build fails if one no longer exists.
 - **GitHub link:** set `githubUser` in `src/app/content/profile.ts`.
 

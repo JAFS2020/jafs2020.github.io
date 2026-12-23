@@ -9,6 +9,11 @@ export const SKILLS: readonly Skill[] = [
   { name: 'AWS', proof: 'Payment data moved to the cloud, and serverless APIs.' },
   { name: 'OAuth 2.0', proof: 'API security in six projects.' },
   { name: 'PostgreSQL', proof: 'Read replicas and partitioned tables.' },
+  {
+    name: 'TypeScript',
+    proof: 'Exams with AI: one server for Node.js and the browser. Personal project.',
+  },
+  { name: 'Next.js', proof: 'The new gradebook of Modernization. Personal project.' },
   { name: 'Go', proof: 'Production services, kept healthy.' },
   { name: 'MongoDB', proof: 'Audit events and shopping carts.' },
   { name: 'Vue.js', proof: 'A shopping cart for an online store.' },
@@ -31,5 +36,9 @@ export const SKILLS: readonly Skill[] = [
     proof: 'Designed for a larger payment platform. Not built yet.',
     planned: true,
   },
-  { name: 'Terraform', proof: 'Designed for the enrollment system. Not built yet.', planned: true },
+  {
+    name: 'Terraform',
+    proof: 'Designed for the exams system when it grows. Not built yet.',
+    planned: true,
+  },
 ];

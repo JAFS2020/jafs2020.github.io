@@ -23,7 +23,7 @@ As a technical interviewer, I want to stop a service and see what happens to the
 As a technical interviewer, I want to send a crowd and watch the servers react.
 
 - Proof: `starts servers for a crowd and stops them when it leaves`
-- Proof: `never sells a seat twice and never loses a request`
+- Proof: `never loses an exam and never counts one twice`
 
 ## 4. Replace an old system without stopping
 
@@ -49,6 +49,10 @@ As a recruiter, I want to choose a technology and see the experience behind it.
 As a recruiter, I want to open something that works from the first screen.
 
 - Proof: `offers the payment console first, in both versions`
+
+As a recruiter, I want to go from each drawing to the real system.
+
+- Proof: `each drawing opens its real system`
 
 ## 8. Know how AI is used
 

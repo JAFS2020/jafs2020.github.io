@@ -17,7 +17,7 @@ flowchart TB
   subgraph features[Features]
     story[Story<br/>3D, loads later]
     scene[Scene<br/>flat version]
-    systems[Systems<br/>enrollment, modernization]
+    systems[Systems<br/>exam day, modernization]
     sections[Skills, experience, code]
   end
   content[Content<br/>all the words]

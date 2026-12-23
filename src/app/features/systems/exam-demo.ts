@@ -2,11 +2,13 @@ import { Component, computed, signal, untracked } from '@angular/core';
 import {
   MAX_ARRIVALS,
   MAX_WORKERS,
-  SEATS,
+  STUDENTS,
   changeArrivals,
-  openEnrollment,
+  countArriving,
+  ringBell,
   serve,
-} from '../../domain/enrollment';
+} from '../../domain/exam-day';
+import { SYSTEM_URLS } from '../../content/blueprints';
 import { Building } from '../scene/building';
 import { Box, project } from '../scene/isometric';
 import { everyVisibleTick } from './every-visible-tick';
@@ -37,7 +39,7 @@ const SLOTS = Array.from({ length: MAX_WORKERS }, (_, index) => {
   return { index, x, y };
 }).sort((a, b) => a.y - b.y);
 
-const STUDENTS = Array.from({ length: MAX_VISIBLE_STUDENTS }, (_, index) =>
+const QUEUE = Array.from({ length: MAX_VISIBLE_STUDENTS }, (_, index) =>
   project(
     { x: 262, y: 262 },
     { along: -Math.floor(index / 4) * 20, across: ((index % 4) - 1.5) * 20 },
@@ -46,33 +48,35 @@ const STUDENTS = Array.from({ length: MAX_VISIBLE_STUDENTS }, (_, index) =>
 
 @Component({
   imports: [Building],
-  selector: 'app-enrollment-demo',
-  templateUrl: './enrollment-demo.html',
+  selector: 'app-exam-demo',
+  templateUrl: './exam-demo.html',
 })
-export class EnrollmentDemo {
+export class ExamDemo {
   protected readonly maxArrivals = MAX_ARRIVALS;
-  protected readonly seats = SEATS;
+  protected readonly school = STUDENTS;
+  protected readonly url = SYSTEM_URLS.exams;
   protected readonly pad = PAD;
   protected readonly tower = TOWER;
   protected readonly slots = SLOTS;
-  protected readonly day = signal(openEnrollment(FIRST_ARRIVALS));
+  protected readonly day = signal(ringBell(FIRST_ARRIVALS));
   /** Shows the people being attended too, otherwise a healthy queue looks empty. */
   protected readonly students = computed(() =>
-    STUDENTS.slice(0, this.day().waiting + this.day().arrivals),
+    QUEUE.slice(0, this.day().waiting + countArriving(this.day())),
   );
 
   protected readonly flightStyle = flightStyle;
   private readonly tick = signal(0);
+  protected readonly isOver = computed(() => this.day().handedIn === STUDENTS);
   /** The same movement under two names, so each arrival starts it again. */
   protected readonly beat = computed(() => (this.tick() === 0 ? null : this.tick() % 2));
   /** The front of the queue jumps into the servers that are running. */
   protected readonly runners = computed((): readonly Flight[] => {
     const tick = this.tick();
-    const { workers, arrivals, waiting } = untracked(this.day);
-    if (tick === 0 || arrivals + waiting === 0) return [];
-    return SLOTS.filter(({ index }) => index < workers).map(({ index, x, y }) => ({
+    const day = untracked(this.day);
+    if (tick === 0 || countArriving(day) + day.waiting === 0) return [];
+    return SLOTS.filter(({ index }) => index < day.workers).map(({ index, x, y }) => ({
       id: `${tick}-${index}`,
-      from: STUDENTS[index % COLUMNS] ?? { x, y },
+      from: QUEUE[index % COLUMNS] ?? { x, y },
       to: { x, y: y - TOWER_TOP },
       delay: index * RUNNER_GAP_MS,
     }));
@@ -91,6 +95,6 @@ export class EnrollmentDemo {
   }
 
   protected restart(): void {
-    this.day.update(({ arrivals }) => openEnrollment(arrivals));
+    this.day.update(({ arrivals }) => ringBell(arrivals));
   }
 }

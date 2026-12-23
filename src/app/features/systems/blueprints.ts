@@ -5,27 +5,27 @@ import { BLUEPRINTS } from '../../content/blueprints';
   selector: 'app-blueprints',
   template: `
     <section class="band blueprints">
-      <h2>How I would build them</h2>
-      <p>The demos are simulations. I am building the full systems one by one.</p>
-      <p>
-        <a class="live-system" href="https://jafs2020.github.io/payments/">
-          The first one is live: a cash register that works without internet
-        </a>
-      </p>
+      <h2>One school. Three real systems.</h2>
+      <p>The drawings are simulations. These are the systems, with their code and their tests.</p>
       <div class="blueprint-row">
         @for (blueprint of blueprints; track blueprint.system) {
-          <details>
-            <summary>{{ blueprint.system }}</summary>
-            <p>{{ blueprint.pattern }}</p>
-            <dl>
-              @for (choice of blueprint.choices; track choice.technology) {
-                <div>
-                  <dt translate="no">{{ choice.technology }}</dt>
-                  <dd>{{ choice.reason }}</dd>
-                </div>
-              }
-            </dl>
-          </details>
+          <article>
+            <h3>{{ blueprint.system }}</h3>
+            <p class="moment">{{ blueprint.moment }}</p>
+            <a class="real-system" [href]="blueprint.url">Open {{ blueprint.system }}</a>
+            <details>
+              <summary>What it is made of</summary>
+              <dl>
+                @for (choice of blueprint.choices; track choice.technology) {
+                  <div>
+                    <dt translate="no">{{ choice.technology }}</dt>
+                    <dd>{{ choice.reason }}</dd>
+                  </div>
+                }
+              </dl>
+              <p>{{ blueprint.next }}</p>
+            </details>
+          </article>
         }
       </div>
     </section>

@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions: [Semantic Versioning](https://semver.org).
 
+## 1.3.0 - 2026-12-22
+
+### Added
+
+- Each drawing opens its real system: Payments, Exams with AI and Modernization.
+
+### Changed
+
+- The enrollment day is now an exam day, so the three systems tell the story of one school.
+- The section about technologies says what each system uses today and what it would need to grow.
+
 ## 1.2.0 - 2026-12-22
 
 ### Added

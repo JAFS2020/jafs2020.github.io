@@ -26,10 +26,13 @@ export interface Skill {
   readonly planned?: true;
 }
 
+/** A published system, what it is made of today and what it would need to grow. */
 export interface Blueprint {
   readonly system: string;
-  readonly pattern: string;
+  readonly url: string;
+  readonly moment: string;
   readonly choices: readonly { readonly technology: string; readonly reason: string }[];
+  readonly next: string;
 }
 
 /** Clients are described by sector. Naming them would share details of their systems. */

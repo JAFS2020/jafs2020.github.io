@@ -35,8 +35,16 @@ test('tells the story while scrolling, then lets the visitor play', async ({ pag
 
   await scrollTo(3);
   await expect(page.getByText('Tap a building. It will introduce itself.')).toBeVisible();
-  await page.getByRole('button', { name: /Risk/ }).click();
-  await expect(page.getByText('Nobody skips me')).toBeVisible();
+  const risk = page.getByRole('button', { name: /Risk/ });
+  await expect(async () => {
+    // Clicks on a point, because an ordinary click may scroll and leave this chapter
+    // while the camera is still arriving.
+    await scrollTo(3);
+    const box = await risk.boundingBox();
+    if (!box) throw new Error('The label is not on the screen yet.');
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.getByText('Nobody skips me')).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 45_000 });
   // Pushing payments many times must not lose any.
   for (const name of ['Payments .NET', 'Messages RabbitMQ', 'Ledger SQL Server']) {
     // Without a graphics card, labels take long to settle. The click above covers the pointer.
@@ -89,19 +97,31 @@ test('starts servers for a crowd and stops them when it leaves', async ({ page }
   await expect(servers).toHaveText('0', { timeout: 20_000 });
 });
 
+test('each drawing opens its real system', async ({ page }) => {
+  await page.goto('/');
+  const site = 'https://jafs2020.github.io';
+  for (const [drawing, address] of [
+    ['.system-exam', `${site}/exams/`],
+    ['.system-migration', `${site}/modernization/`],
+  ] as const) {
+    const link = page.locator(drawing).getByRole('link', { name: 'Open the real one' });
+    await expect(link).toHaveAttribute('href', address);
+  }
+  const systems = page.locator('.blueprints').getByRole('link');
+  await expect(systems).toHaveText(['Open Payments', 'Open Exams with AI', 'Open Modernization']);
+  await expect(systems.first()).toHaveAttribute('href', `${site}/payments/`);
+});
+
 test('throws requests and students only when motion is welcome', async ({ page }) => {
   await page.goto('/');
   await page.locator('.system-migration').scrollIntoViewIfNeeded();
   await expect(page.locator('.system-migration .flight')).toHaveCount(6);
-  await page.locator('.system-enrollment').scrollIntoViewIfNeeded();
-  await expect(page.locator('.system-enrollment .flight').first()).toBeAttached();
+  await page.locator('.system-exam').scrollIntoViewIfNeeded();
+  await expect(page.locator('.system-exam .flight').first()).toBeAttached();
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.system-enrollment .flight').first()).toHaveCSS('opacity', '0');
-  await expect(page.locator('.system-enrollment .flight').first()).toHaveCSS(
-    'animation-name',
-    'none',
-  );
+  await expect(page.locator('.system-exam .flight').first()).toHaveCSS('opacity', '0');
+  await expect(page.locator('.system-exam .flight').first()).toHaveCSS('animation-name', 'none');
 });
 
 test('moves an old system one part at a time', async ({ page }) => {

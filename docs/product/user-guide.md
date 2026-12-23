@@ -12,11 +12,15 @@ Scroll to meet each building. At the end you can put one to sleep, send payments
 
 Press **Move one part**, or choose one by name. Yellow requests always enter through the same door and find each part wherever it is. Press **Undo** to go back.
 
-## Enrollment
+## Exam day
 
-![Students jump into the servers that appear for them](images/enrollment.png)
+![Students jump into the servers that appear for them](images/exam-day.png)
 
-Drag **Send more students**. Servers appear with the crowd and leave with it. When the seats run out, nobody gets a seat twice.
+Drag **Send more students**. Servers appear with the crowd and leave with it. It ends when the 600 exams are in, and none is lost.
+
+## The real systems
+
+Each drawing has a button, **Open the real one**. They tell the story of one school: a student [pays](https://jafs2020.github.io/payments/), takes an [exam](https://jafs2020.github.io/exams/), and a teacher records the [grade](https://jafs2020.github.io/modernization/).
 
 ## Less movement
 

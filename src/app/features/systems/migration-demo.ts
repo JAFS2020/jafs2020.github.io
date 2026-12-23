@@ -9,6 +9,7 @@ import {
   toggleModule,
   undoLast,
 } from '../../domain/migration';
+import { SYSTEM_URLS } from '../../content/blueprints';
 import { Building } from '../scene/building';
 import { Box, Point, project } from '../scene/isometric';
 import { everyVisibleTick } from './every-visible-tick';
@@ -40,6 +41,7 @@ const placeOf = (origin: Point, index: number): Point =>
   templateUrl: './migration-demo.html',
 })
 export class MigrationDemo {
+  protected readonly url = SYSTEM_URLS.modernization;
   protected readonly base = BASE;
   protected readonly cube = CUBE;
   protected readonly doorBoxes = DOOR_BOXES;

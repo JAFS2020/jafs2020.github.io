@@ -8,7 +8,7 @@ import { Skills } from './features/sections/skills';
 import { canShow3d } from './features/story/can-show-3d';
 import { Story } from './features/story/story';
 import { Blueprints } from './features/systems/blueprints';
-import { EnrollmentDemo } from './features/systems/enrollment-demo';
+import { ExamDemo } from './features/systems/exam-demo';
 import { MigrationDemo } from './features/systems/migration-demo';
 
 @Component({
@@ -16,7 +16,7 @@ import { MigrationDemo } from './features/systems/migration-demo';
     AiWork,
     Blueprints,
     CodeTour,
-    EnrollmentDemo,
+    ExamDemo,
     Experience,
     MigrationDemo,
     Scene,
